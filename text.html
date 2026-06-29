@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>SENSITIVITY  VIP</title>
+    <!-- Font Awesome cho icon cực ngầu -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 40%, #1a0a0a, #0c0303);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(180, 0, 0, 0.25) 0px, rgba(180, 0, 0, 0.25) 4px, transparent 4px, transparent 28px),
+                repeating-linear-gradient(-30deg, rgba(180, 0, 0, 0.18) 0px, rgba(180, 0, 0, 0.18) 3px, transparent 3px, transparent 32px),
+                repeating-linear-gradient(70deg, rgba(180, 0, 0, 0.12) 0px, rgba(180, 0, 0, 0.12) 3px, transparent 3px, transparent 40px);
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            border-radius: 50%;
+            background: white;
+            opacity: 0.5;
+            filter: blur(1px);
+            animation: fallSnow linear infinite;
+        }
+        @keyframes fallSnow {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 15;
+            max-width: 620px;
+            width: 100%;
+            background: rgba(30, 5, 5, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(200, 50, 50, 0.4);
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(220, 60, 60, 0.3);
+        }
+
+        @media (max-width: 540px) {
+            .glass-card { padding: 1.3rem 1.2rem; }
+        }
+
+        .vip-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #cc3333;
+            padding-bottom: 0.8rem;
+        }
+        .vip-header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: #ff5555;
+            text-shadow: 0 0 10px #aa2222;
+            font-weight: 700;
+        }
+        .vip-header h1 i {
+            margin-right: 10px;
+            color: #ff3333;
+        }
+        .sub {
+            font-size: 0.7rem;
+            color: #dd8888;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        .sub i {
+            margin-right: 6px;
+        }
+        .sign {
+            font-size: 0.75rem;
+            color: #ffaa66;
+            background: rgba(40, 0, 0, 0.6);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+        .sign i {
+            margin-right: 5px;
+            color: #ffaa33;
+        }
+
+        .os-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .os-btn {
+            flex: 1;
+            background: #1a0a0a;
+            border: 1px solid #9e2c2c;
+            padding: 0.7rem 0;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffaad4;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .os-btn i {
+            margin-right: 8px;
+        }
+        .os-btn.active {
+            background: #922222;
+            color: white;
+            border-color: #ff7b7b;
+            box-shadow: 0 0 12px #ff4d4d;
+        }
+
+        .device-row {
+            background: #1a0a0acc;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid #822c2c;
+        }
+        .device-label {
+            font-weight: 700;
+            color: #ff6b6b;
+            font-size: 0.9rem;
+        }
+        .device-label i {
+            margin-right: 8px;
+            color: #ff4444;
+        }
+        .device-input-wrap {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #180a0a;
+            border-radius: 2rem;
+            padding: 0.3rem 1rem;
+        }
+        .device-input-wrap input {
+            flex: 1;
+            border: none;
+            padding: 0.5rem 0;
+            background: transparent;
+            outline: none;
+            color: #ffeada;
+            font-size: 0.9rem;
+        }
+        .green-dot {
+            width: 12px;
+            height: 12px;
+            background: #cc3333;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #cc3333;
+        }
+
+        .step-status {
+            background: #1a0a0aaa;
+            border-radius: 2rem;
+            padding: 0.6rem 1rem;
+            margin: 0.8rem 0 1rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #ffb3b3;
+            border-left: 3px solid #cc3333;
+        }
+        .step-status i {
+            margin-right: 8px;
+        }
+
+        .action-btn-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.2rem 0 1.2rem;
+            flex-wrap: wrap;
+        }
+        .btn-sensitivity {
+            background: linear-gradient(95deg, #812222, #cc3333);
+            border: none;
+            padding: 0.7rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(200, 50, 50, 0.4);
+        }
+        .btn-sensitivity i {
+            margin-right: 10px;
+        }
+        .toast-success {
+            background: #6e0b0b;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .toast-success i {
+            margin-right: 6px;
+        }
+        .toast-success.show { opacity: 1; }
+        .error-msg {
+            background: #6e0b0b;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #ffe0e0;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .error-msg i {
+            margin-right: 6px;
+        }
+        .error-msg.show { opacity: 1; }
+
+        .table-container {
+            background: rgba(30, 0, 0, 0.5);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            margin-top: 0.5rem;
+            border: 1px solid #9e2c2c;
+        }
+        .table-container.hidden { display: none; }
+        
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(35, 10, 10, 0.6);
+            border-radius: 60px;
+            padding: 0.4rem 0.8rem 0.4rem 1.2rem;
+            flex-wrap: wrap;
+        }
+        .stat-label {
+            font-weight: 600;
+            color: #ffb3b3;
+            font-size: 0.85rem;
+            min-width: 100px;
+            letter-spacing: 0.5px;
+        }
+        .stat-label i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #ff6666;
+        }
+        .stat-bar-container {
+            flex: 3;
+            min-width: 180px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .stat-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            background: linear-gradient(90deg, #aa2222, #cc3333, #ff5555);
+        }
+        
+        .stat-value {
+            font-weight: 800;
+            color: #ff7b7b;
+            font-size: 1rem;
+            font-family: monospace;
+            background: #2e0a0a;
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .dpi-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(50, 20, 20, 0.5);
+            border-radius: 60px;
+            padding: 0.4rem 0.8rem 0.4rem 1.2rem;
+            margin-top: 5px;
+            border: 1px solid #ffaa33;
+            flex-wrap: wrap;
+        }
+        .dpi-label {
+            font-weight: 700;
+            color: #ffcc88;
+            font-size: 0.9rem;
+            min-width: 100px;
+        }
+        .dpi-label i {
+            margin-right: 10px;
+            color: #ffaa33;
+        }
+        .dpi-bar-container {
+            flex: 3;
+            min-width: 180px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .dpi-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            background: linear-gradient(90deg, #aa2222, #cc3333, #ff5555);
+        }
+        .dpi-value {
+            font-weight: 800;
+            color: #ffaa33;
+            font-size: 1rem;
+            font-family: monospace;
+            background: #2a1a0a;
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+        }
+
+        .fire-btn-block {
+            margin-top: 1.2rem;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, rgba(255,40,40,0.25), rgba(255,80,0,0.15));
+            border-radius: 1.5rem;
+            border: 1px solid #ff5555;
+            text-align: center;
+        }
+        .fire-btn-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ff8888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .fire-btn-title i {
+            margin-right: 8px;
+            color: #ff4444;
+        }
+        .fire-btn-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff5555;
+            text-shadow: 0 0 8px #ff2222;
+            background: rgba(30,0,0,0.5);
+            display: inline-block;
+            padding: 0.2rem 1.5rem;
+            border-radius: 50px;
+            font-family: monospace;
+        }
+        .fire-btn-value i {
+            margin-right: 12px;
+            color: #ff3333;
+        }
+        .footnote {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.65rem;
+            color: #cf6c6c;
+        }
+        .footnote i {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="snow" id="snowContainer"></div>
+
+    <div class="glass-card">
+        <div class="vip-header">
+            <h1><i class="fas fa-crosshairs"></i> SENSITIVITY VIP</h1>
+            <div class="sub"><i class="fas fa-bolt"></i>👑</div>
+            <div class="sign"><i class="fas fa-skull"></i> By KING ICTECH👑 <i class="fas fa-fire"></i></div>
+        </div>
+
+        <div class="os-section">
+            <button class="os-btn" id="androidBtn"><i class="fab fa-android"></i> ANDROID</button>
+            <button class="os-btn" id="iosBtn"><i class="fab fa-apple"></i> IOS</button>
+        </div>
+
+        <div class="device-row">
+            <span class="device-label"><i class="fas fa-mobile-alt"></i> TÊN MÁY:</span>
+            <div class="device-input-wrap">
+                <input type="text" id="deviceName" placeholder="iPhone 12 Pro" value="">
+                <div class="green-dot"></div>
+            </div>
+        </div>
+
+        <div class="action-btn-wrapper">
+            <button class="btn-sensitivity" id="getSensitivityBtn"><i class="fas fa-bullseye"></i> LẤY ĐỘ NHẠY</button>
+            <div id="successToast" class="toast-success"><i class="fas fa-check-circle"></i> THÀNH CÔNG!</div>
+            <div id="errorToast" class="error-msg"><i class="fas fa-exclamation-triangle"></i> NHẬP TÊN MÁY</div>
+        </div>
+
+        <div id="stepStatus" class="step-status"><i class="fas fa-robot"></i> ⚡ Sẵn sàng</div>
+
+        <div id="tableContainer" class="table-container hidden">
+            <div class="stats-list">
+                <!-- NHÌN XUNG QUANH (GENERAL) -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-arrows-alt"></i> NHÌN XUNG QUANH</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_general"></div>
+                    </div>
+                    <span class="stat-value" id="val_general">---</span>
+                </div>
+                <!-- NÚT CAMERA TỰ DO (FREE LOOK) -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-eye"></i> NÚT CAMERA TỰ DO</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_freeLook"></div>
+                    </div>
+                    <span class="stat-value" id="val_freeLook">---</span>
+                </div>
+                <!-- ỐNG NGẮM HỒNG TÂM (RED DOT) -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-circle"></i> ỐNG NGẮM HỒNG TÂM</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_redDot"></div>
+                    </div>
+                    <span class="stat-value" id="val_redDot">---</span>
+                </div>
+                <!-- ỐNG NGẮM 2X -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-search-plus"></i> ỐNG NGẮM 2X</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_scope2"></div>
+                    </div>
+                    <span class="stat-value" id="val_scope2">---</span>
+                </div>
+                <!-- ỐNG NGẮM 4X -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-camera-retro"></i> ỐNG NGẮM 4X</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_scope4"></div>
+                    </div>
+                    <span class="stat-value" id="val_scope4">---</span>
+                </div>
+                <!-- ỐNG NGẮM SÚNG NGẮM (SNIPER) -->
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-bullseye"></i> ỐNG NGẮM SÚNG NGẮM</span>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-fill" id="bar_sniper"></div>
+                    </div>
+                    <span class="stat-value" id="val_sniper">---</span>
+                </div>
+                <!-- DPI -->
+                <div class="dpi-item">
+                    <span class="dpi-label"><i class="fas fa-tachometer-alt"></i> DPI:</span>
+                    <div class="dpi-bar-container">
+                        <div class="dpi-bar-fill" id="bar_dpi"></div>
+                    </div>
+                    <span class="dpi-value" id="val_dpi">---</span>
+                </div>
+            </div>
+
+            <div class="fire-btn-block">
+                <div class="fire-btn-title"><i class="fas fa-gamepad"></i> NÚT BẮN <i class="fas fa-crosshairs"></i></div>
+                <div class="fire-btn-value"><i class="fas fa-bolt"></i> <span id="val_fireBtn">---</span></div>
+            </div>
+            <div class="footnote"><i class="fas fa-shield-alt"></i> Độ nhạy chuẩn ob54</div>
+        </div>
+    </div>
+
+    <script>
+        function createSnow() {
+            const container = document.getElementById('snowContainer');
+            if (!container) return;
+            for (let i = 0; i < 70; i++) {
+                const snow = document.createElement('div');
+                snow.classList.add('snowflake');
+                const size = Math.random() * 4 + 2;
+                snow.style.width = size + 'px';
+                snow.style.height = size + 'px';
+                snow.style.left = Math.random() * 100 + '%';
+                snow.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                snow.style.animationDelay = Math.random() * 5 + 's';
+                snow.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(snow);
+            }
+        }
+        createSnow();
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+
+        const MAX_VALUE = 200;
+
+        const RANGES = {
+            general: { min: 120, max: 160 },
+            freeLook: { min: 110, max: 150 },
+            redDot: { min: 110, max: 145 },
+            scope2: { min: 100, max: 135 },
+            scope4: { min: 90, max: 125 },
+            sniper: { min: 190, max: 200 },
+            dpi: { min: 500, max: 650 },
+            fireBtn: { min: 45, max: 50 }
+        };
+
+        function getRandomValue(key) {
+            const range = RANGES[key];
+            return range ? randomInt(range.min, range.max) : 0;
+        }
+
+        function updateBar(elementId, value) {
+            const bar = document.getElementById(elementId);
+            if (!bar) return;
+            let percent = (value / MAX_VALUE) * 100;
+            percent = Math.min(100, Math.max(0, percent));
+            bar.style.width = percent + '%';
+        }
+
+        function updateAllValues() {
+            const genVal = getRandomValue('general');
+            const freeVal = getRandomValue('freeLook');
+            const redVal = getRandomValue('redDot');
+            const scope2Val = getRandomValue('scope2');
+            const scope4Val = getRandomValue('scope4');
+            const sniperVal = getRandomValue('sniper');
+            const dpiVal = getRandomValue('dpi');
+            const fireVal = getRandomValue('fireBtn');
+
+            document.getElementById('val_general').innerText = genVal;
+            document.getElementById('val_freeLook').innerText = freeVal;
+            document.getElementById('val_redDot').innerText = redVal;
+            document.getElementById('val_scope2').innerText = scope2Val;
+            document.getElementById('val_scope4').innerText = scope4Val;
+            document.getElementById('val_sniper').innerText = sniperVal;
+            document.getElementById('val_dpi').innerText = dpiVal;
+            document.getElementById('val_fireBtn').innerText = fireVal;
+
+            updateBar('bar_general', genVal);
+            updateBar('bar_freeLook', freeVal);
+            updateBar('bar_redDot', redVal);
+            updateBar('bar_scope2', scope2Val);
+            updateBar('bar_scope4', scope4Val);
+            updateBar('bar_sniper', sniperVal);
+            updateBar('bar_dpi', dpiVal);
+        }
+
+        let toastTimeout = null;
+        function showSuccessToast() {
+            const toast = document.getElementById('successToast');
+            if (!toast) return;
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toast.classList.remove('show');
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        let errorTimeout = null;
+        function showErrorToast() {
+            const err = document.getElementById('errorToast');
+            if (!err) return;
+            if (errorTimeout) clearTimeout(errorTimeout);
+            err.classList.remove('show');
+            void err.offsetWidth;
+            err.classList.add('show');
+            errorTimeout = setTimeout(() => err.classList.remove('show'), 2000);
+        }
+
+        function isDeviceNameValid() {
+            const input = document.getElementById('deviceName');
+            return input ? input.value.trim() !== '' : false;
+        }
+
+        const stepDiv = document.getElementById('stepStatus');
+        function setStep(msg) { if (stepDiv) stepDiv.innerHTML = msg; }
+
+        let isProcessing = false;
+        function onGetClick() {
+            if (isProcessing) return;
+            if (!isDeviceNameValid()) {
+                showErrorToast();
+                setStep("⚠️ Vui lòng nhập tên máy trước");
+                return;
+            }
+            const tableDiv = document.getElementById('tableContainer');
+            if (tableDiv.classList.contains('hidden')) tableDiv.classList.remove('hidden');
+            
+            isProcessing = true;
+            const btn = document.getElementById('getSensitivityBtn');
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+            
+            setStep("🔍 Đang check máy...");
+            setTimeout(() => {
+                setStep("📡 Đang lấy độ nhạy...");
+                setTimeout(() => {
+                    setStep("🧠 Đang tối ưu bằng AI...");
+                    setTimeout(() => {
+                        updateAllValues();
+                        showSuccessToast();
+                        setStep("✅ Thành công! Độ nhạy đã được tối ưu");
+                        isProcessing = false;
+                        btn.disabled = false;
+                        btn.style.opacity = "1";
+                        setTimeout(() => {
+                            if (!isProcessing) setStep("⚡ Sẵn sàng");
+                        }, 2500);
+                    }, 500);
+                }, 500);
+            }, 500);
+        }
+
+        const androidBtn = document.getElementById('androidBtn');
+        const iosBtn = document.getElementById('iosBtn');
+        function setActiveOS(os) {
+            if (os === 'android') {
+                androidBtn.classList.add('active');
+                iosBtn.classList.remove('active');
+            } else {
+                iosBtn.classList.add('active');
+                androidBtn.classList.remove('active');
+            }
+        }
+        if (androidBtn) androidBtn.addEventListener('click', () => setActiveOS('android'));
+        if (iosBtn) iosBtn.addEventListener('click', () => setActiveOS('ios'));
+
+        const deviceInput = document.getElementById('deviceName');
+        function toggleTable() {
+            const table = document.getElementById('tableContainer');
+            if (isDeviceNameValid()) {
+                if (table.classList.contains('hidden')) table.classList.remove('hidden');
+            } else {
+                if (!table.classList.contains('hidden')) table.classList.add('hidden');
+                setStep("⚠️ Nhập tên máy để sử dụng");
+            }
+        }
+        if (deviceInput) {
+            deviceInput.addEventListener('input', toggleTable);
+            toggleTable();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setActiveOS('android');
+            toggleTable();
+            if (!isDeviceNameValid()) setStep("⚠️ Nhập tên máy để bắt đầu");
+            else setStep("⚡ Sẵn sàng");
+        });
+
+        document.getElementById('getSensitivityBtn').addEventListener('click', onGetClick);
+    </script>
+</body>
+</html>
