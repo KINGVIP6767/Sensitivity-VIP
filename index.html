@@ -268,7 +268,7 @@
             border: 1px solid #9e2c2c;
         }
         .table-container.hidden { display: none; }
-        
+
         .stats-list {
             display: flex;
             flex-direction: column;
@@ -314,7 +314,7 @@
             transition: width 0.5s ease;
             background: linear-gradient(90deg, #aa2222, #cc3333, #ff5555);
         }
-        
+
         .stat-value {
             font-weight: 800;
             color: #ff7b7b;
@@ -466,7 +466,7 @@
                 </div>
                 <!-- NÚT CAMERA TỰ DO (FREE LOOK) -->
                 <div class="stat-item">
-                    <span class="stat-label"><i class="fas fa-eye"></i> NÚT CAMERA TỰ DO</span>
+                    <span class="stat-label"><i class="fas fa-camera"></i> NÚT CAMERA TỰ DO</span>
                     <div class="stat-bar-container">
                         <div class="stat-bar-fill" id="bar_freeLook"></div>
                     </div>
@@ -474,7 +474,7 @@
                 </div>
                 <!-- ỐNG NGẮM HỒNG TÂM (RED DOT) -->
                 <div class="stat-item">
-                    <span class="stat-label"><i class="fas fa-circle"></i> ỐNG NGẮM HỒNG TÂM</span>
+                    <span class="stat-label"><i class="fas fa-dot-circle"></i> ỐNG NGẮM HỒNG TÂM</span>
                     <div class="stat-bar-container">
                         <div class="stat-bar-fill" id="bar_redDot"></div>
                     </div>
@@ -482,7 +482,7 @@
                 </div>
                 <!-- ỐNG NGẮM 2X -->
                 <div class="stat-item">
-                    <span class="stat-label"><i class="fas fa-search-plus"></i> ỐNG NGẮM 2X</span>
+                    <span class="stat-label"><i class="fas fa-binoculars"></i> ỐNG NGẮM 2X</span>
                     <div class="stat-bar-container">
                         <div class="stat-bar-fill" id="bar_scope2"></div>
                     </div>
@@ -490,7 +490,7 @@
                 </div>
                 <!-- ỐNG NGẮM 4X -->
                 <div class="stat-item">
-                    <span class="stat-label"><i class="fas fa-camera-retro"></i> ỐNG NGẮM 4X</span>
+                    <span class="stat-label"><i class="fas fa-crosshairs"></i> ỐNG NGẮM 4X</span>
                     <div class="stat-bar-container">
                         <div class="stat-bar-fill" id="bar_scope4"></div>
                     </div>
@@ -639,12 +639,12 @@
             }
             const tableDiv = document.getElementById('tableContainer');
             if (tableDiv.classList.contains('hidden')) tableDiv.classList.remove('hidden');
-            
+
             isProcessing = true;
             const btn = document.getElementById('getSensitivityBtn');
             btn.disabled = true;
             btn.style.opacity = "0.7";
-            
+
             setStep("🔍 Đang check máy...");
             setTimeout(() => {
                 setStep("📡 Đang lấy độ nhạy...");
